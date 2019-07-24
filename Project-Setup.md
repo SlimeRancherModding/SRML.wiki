@@ -32,9 +32,9 @@ Once you get to this menu select the **Browse...** option in the bottom right co
 
 ![Browse](https://imgur.com/jPHUlQF.png)
 
-The DLLs you will need are located in `<slime rancher game folder>/SlimeRancher_Data/Managed` as well as `<slime rancher game folder>/SRML/Libs` and they include, **Assembly-CSharp.dll (NOT Assembly-CSharp-firstpass.dll), SRML.dll, 0Harmony.dll** and any UnityEngine DLLs you'll need for your mod (We'll start with  **UnityEngine.CoreModule.dll** for now)
+The DLLs you will need are located in `<slime rancher game folder>/SlimeRancher_Data/Managed` as well as `<slime rancher game folder>/SRML/Libs` and they include, **Assembly-CSharp_old.dll (NOT Assembly-CSharp-firstpass.dll or Assembly-CSharp.dll), SRML.dll, 0Harmony.dll** and any UnityEngine DLLs you'll need for your mod (We'll start with  **UnityEngine.CoreModule.dll** for now)
 
-![Managed](https://imgur.com/s1oPDxZ.png)
+![Managed](https://imgur.com/UBJlBwf.png)
 
 ![Libs](https://imgur.com/d1lCnwH.png)
 
@@ -73,3 +73,77 @@ After you've filled out your modinfo.json to your liking, save it, and select it
 ### Creating the ModEntryPoint
 
 Your first mod is almost ready to run! But first you need to create an entry point for your mod to start execution at. SRML provides an abstract class for this called **ModEntryPoint** in the SRML namespace. SRML will auto-detect a class extending ModEntryPoint and run the code found in certain methods inside it, **PreLoad, Load, and PostLoad**
+
+![PreLoad](https://imgur.com/8TZHUBX.png)
+![Load](https://imgur.com/YZ0vdnV.png)
+![PostLoad](https://imgur.com/0np1o4N.png)
+
+The sample mods ModEntryPoint code can be found here:
+
+```csharp
+using SRML;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace MyFirstMod
+{
+    public class Main : ModEntryPoint
+    {
+        // Called before GameContext.Awake
+        // You want to register new things and enum values here, as well as do all your harmony patching
+        public override void PreLoad()
+        {
+            HarmonyInstance.PatchAll();
+        }
+
+
+        // Called before GameContext.Start
+        // Used for registering things that require a loaded gamecontext
+        public override void Load()
+        {
+
+        }
+
+        // Called after all mods Load's have been called
+        // Used for editing existing assets in the game, not a registry step
+        public override void PostLoad()
+        {
+
+        }
+
+    }
+}
+```
+
+You can use it as a template for your ModEntryPoints
+
+### Building and Testing
+Once you have your modinfo.json and your ModEntryPoint, it's time to build and test your mod!
+To build a project in visual studio you can click on the **Build** tab at the top of the screen and select **Build Solution**
+
+![Build Solution](https://imgur.com/TFNKuli.png)
+
+If you did everything correctly, you should see **Build Succeeded** at the bottom of your screen
+
+![Build Succeeded](https://imgur.com/PjIRo27.png)
+
+To access the results of your build, right click on the project, select **Open Folder in File Explorer**
+
+![Open Folder](https://imgur.com/YG7pYD9.png)
+
+and navigate to `bin/Debug`
+In there, you should see your compiled mods DLL, in this case called **MyFirstMod.dll** as by default the output DLL has the same name as the name of your mod project. 
+
+Now, to test your mod, simply drag and drop the dll into your `SRML/Mods` folder, and start the game.
+
+If you click on **Mods** button in the main menu and see something similar to this:
+
+![You did it!](https://imgur.com/tt5rTl7.png)
+
+Then congratulations! You just made your first mod for SRML!
+To make it do something, read the rest of this wiki.
+
+Happy modding
+
