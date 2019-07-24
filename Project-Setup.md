@@ -12,3 +12,5 @@ The first step in creating a mod is creating a **.NET Framework Class Library** 
 Next, give your project a name and set it to target **.NET Framework 3.5** (if this option is not present, make sure you selected .NET Framework Class Library when creating your library, and not .NET Core or .NET Standard)
 
 ![.NET Framework 3.5](https://imgur.com/OYuTYCd.png)
+
+## Setting up the project
