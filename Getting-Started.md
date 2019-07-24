@@ -1,0 +1,1 @@
+If you're reading this you want to start developing mods with SRML. Great! These are the steps you are required to take to start development with SRML. If you already have an IDE setup, please see the Project Setup page.
