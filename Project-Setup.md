@@ -14,3 +14,9 @@ Next, give your project a name and set it to target **.NET Framework 3.5** (if t
 ![.NET Framework 3.5](https://imgur.com/OYuTYCd.png)
 
 ## Setting up the project
+
+Once you have your class library project targeting .NET 3.5 you can start setting it up for modding.
+
+The first step is importing all the DLLs that are required for mod development 
+In the solution explorer on the right side of the screen, you'll find 
+
