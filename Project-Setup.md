@@ -3,7 +3,7 @@ Once you have an IDE setup, and SRML installed on an instance of Slime Rancher, 
 
 
 ## Creating the project
-**If you already have a project you can skip to the section todo**
+**If you already have a project you can skip to the section [Setting up the project](#setting-up-the-project)**
 
 The first step in creating a mod is creating a **.NET Framework Class Library** Project
 
