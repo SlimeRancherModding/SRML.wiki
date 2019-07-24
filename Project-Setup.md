@@ -69,3 +69,7 @@ If you'd like to copy and paste it as a template, it can be found right here (NO
 After you've filled out your modinfo.json to your liking, save it, and select it in your solution explorer. At the bottom of the solution explorer, you'll find a bunch of information about the file, as well as an option that reads, **Build Action**, click on it and select **Embedded Resource**. This will make the C# compiler include your modinfo.json in your mods final .dll, and allow it to be recognized by SRML
 
 ![Setting modinfo Build Action](https://imgur.com/FDZCAGq.png)
+
+### Creating the ModEntryPoint
+
+Your first mod is almost ready to run! But first you need to create an entry point for your mod to start execution at. SRML provides an abstract class for this called **ModEntryPoint** in the SRML namespace. SRML will auto-detect a class extending ModEntryPoint and run the code found in certain methods inside it, **PreLoad, Load, and PostLoad**
