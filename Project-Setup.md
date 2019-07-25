@@ -117,7 +117,7 @@ namespace MyFirstMod
 }
 ```
 
-You can use it as a template for your ModEntryPoints
+You can use it as a template for your ModEntryPoints (completely replace the text in Class1 with this, and rename Clas1)
 
 ### Building and Testing
 Once you have your modinfo.json and your ModEntryPoint, it's time to build and test your mod!
