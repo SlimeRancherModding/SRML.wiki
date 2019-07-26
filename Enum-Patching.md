@@ -4,7 +4,7 @@ Due to the fact that Slime Rancher relies so heavily on enums for important thin
 # EnumPatcher
 In the main SRML namespace, there is a static class called **EnumPatcher** that provides utilities for adding new values to enums.
 Some enums require you to use a Registry class, and cannot be patched through EnumPatcher.
-To add a new value to an enum with EnumPatcher use `AddEnumValue(Type enumType, object value, string name)`
+To add a new value to an enum with EnumPatcher use `EnumPatcher.AddEnumValue(Type enumType, object value, string name)`
 
 # Automatic Enum Registration
 It's tedious to use EnumPatcher every time you need to add a new enum value, so SRML provides an easy to use attribute for it, called **EnumHolder** in the **SRML.Utils.Enum** namespace.
