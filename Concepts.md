@@ -5,6 +5,9 @@ Slime Rancher is a complicated game under the hood, and there's a lot of things 
 These are miscellaneous classes that are important to know for modding
 ## Identifiable.Id
 An Enum containing the ID's of every [actor](#actors-data-models-and-you) in the game, such as slimes, food, toys, plorts, and slime science resources.
+
+Identifiable.Id's are separated into different classes. For example, all slimes are put into a SLIME_CLASS, and calling Identifiable.IsSlime on a slimes Identifiable.Id, it would return true.
+
 ### Other Id Enums
 Other notable Id classes that serve a similar purpose to Identifiable.Id include **Gadget.Id**, **LandPlot.Id**, **PediaDirector.Id** and **SpawnResource.Id**
 ## Ammo
