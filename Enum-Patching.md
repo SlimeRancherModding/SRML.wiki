@@ -1,5 +1,5 @@
 # Introduction
-Due to the fact that Slime Rancher relies so heavily on enums for important things such as [Actor Ids](Concepts#identifiableid), SRML provides utilities for adding new values to enums
+Due to the fact that Slime Rancher relies so heavily on enums for important things such as [Identifiable.Ids](Concepts#identifiableid), SRML provides utilities for adding new values to enums
 
 # EnumPatcher
 In the main SRML namespace, there is a static class called **EnumPatcher** that provides utilities for adding new values to enums.
