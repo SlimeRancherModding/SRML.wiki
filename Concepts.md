@@ -4,7 +4,7 @@ Slime Rancher is a complicated game under the hood, and there's a lot of things 
 # Important classes
 These are miscellaneous classes that are important to know for modding
 ## Identifiable.Id
-An Enum containing the ID's of every [actor](#actors-data-models-and-you) in the game, suAch as slimes, food, toys, plorts, and slime science resources.
+An Enum containing the ID's of every [actor](#actors-data-models-and-you) in the game, such as slimes, food, toys, plorts, and slime science resources.
 ### Other Id Enums
 Other notable Id classes that serve a similar purpose to Identifiable.Id include **Gadget.Id**, **LandPlot.Id**, **PediaDirector.Id** and **SpawnResource.Id**
 ## Ammo
@@ -12,15 +12,22 @@ Instead of inventories, Slime Rancher uses **Ammo**, which serves the exact same
 Whenever Ammo is referred to, it is synonymous with inventory. See **SRML.SR.AmmoRegistry**
 
 # Actors, Data Models, and You
-Every object that moves and persists between game loads is known as an **Actor**. Each actor has an Identifiable.Id and an actor id, and gets saved to your saved game. Different types of actors store different types of data. Actor objects in the game interact with the save system indirectly, through objects known as **Data Models**. Different actors have different data models. For example, Slimes have `SlimeModel` and food has `ProduceModel`, these models are chosen based on the Identifiable.Id. `SlimeModel` and `ProduceModel` both extend from ActorModel. Non special actors get a BasicActorModel by default. Actors are instantiated with `SRBehaviour.InstantiateActor` instead of normal `GameObject.Instantiate` due to the fact that every actor needs a proper model. InstantiateActor takes care of that requirement.
-Not only actors have models, but so do gadgets, landplots, and everything else that has a **persistent state**.
-They are an essential part of the Slime Rancher save system.
-In summary:
-* All actors have Identifiable.Id's
-* All actors have ActorModels
-* Models are used for interacting with the savesystem
-* Many things have models, not only Actors
-* Models are very important
+## Actors
+Every object that gets saved, and isn't static (it moves around) is known as an **Actor**. Every actor has a component called **Identifiable** that stores the actors type ID. For example, a Pink Slime has the Id, Identifiable.Id.PINK_SLIME, where as a hen hen has the Id, Identifiable.Id.HEN. This is how the game tells objects of different types apart, by their identifiables. Actors of a particular type/Identifiable.Id also have a **prefab object** that all instances of actors of that type come from, which can be found in the [LookupDirector](#lookupdirector). Every actor also has a numeric ID (stored as a `long`) that is different for every individual actor (unlike the Identifiable.Id, which only changes between different _types_ of actors), this ID is used for saving the actors to the save file.
+### Terminology
+* Actor - Any object with persistent state that isn't static
+* Identifiable - A component on all actors that acts as an identifier for the actor, storing that actors type, and numeric id
+* Identifiable.Id/Type Id - The type of the Actor
+* Actor Id - The numeric id belong to the actor
+
+## Data Models
+Various objects in the game interact with the games save system through special classes known as **Data Models**. These are state holding classes that are stored in the [GameModel](#gamemodel). One great example of an object that uses data models are [Actors](#actors). Whenever an actor is spawned from it's prefab, it gets registered in the GameModel and the gamemodel creates an ActorModel and gives it to the Actor. The actor can have components on it that extend the interface `ActorModel.Participant` which has methods that get called when the gamemodel initializes that actors model. There are different types of actor models, that are given to actors depending on their Identifiable.id. For example, Slimes all get a `SlimeModel` while food gets a `ProduceModel`. Actor models store everything about an actor, from their actor id to their position, velocity, and all sorts of other data. But not only actors have data models, there are also GadgetModels, LandPlotModels, and more. When saving time comes, the GameModel serializes all the data present in it and saves it to disk, by using the Data Models. 
+### Terminology
+* Data Model - a state holding class that the game uses to connect the save system and actual objects in the game
+* ActorModel - a type of Data Model made specifically for actors
+* Participant - a component on an object that uses and initializes a Data Model for an object. (NOTE: an object can have many many participants, even **Identifiable** is a participant)
+
+
 
 # Zones, cells, and region sets
 **TODO**
