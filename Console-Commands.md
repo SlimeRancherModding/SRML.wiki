@@ -81,7 +81,7 @@ namespace MyFirstMod
 
 # Registering the Command
 
-After writing the class for your new command, you will need to place a line of code registering your command within your ModEntryPoint.
+After writing the class for your new command, you will need a line of code registering your command within your ModEntryPoint.
 
 ![img5](https://i.imgur.com/CwBCygp.png)
 
