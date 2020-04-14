@@ -83,7 +83,7 @@ namespace MyFirstMod
 
 After writing the class for your new command, you will need a line of code registering your command within your ModEntryPoint.
 
-![img5](https://i.imgur.com/CwBCygp.png)
+![img5](https://i.imgur.com/mi5KlXB.png)
 
 `SRML.Console.Console.RegisterCommand(new ExampleCommand());`
 
