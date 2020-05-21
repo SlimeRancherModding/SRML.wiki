@@ -15,7 +15,7 @@ Next, give your project a name and set it to target **.NET Framework 4.7.2** (if
 
 ## Setting up the project
 
-Once you have your class library project targeting .NET 3.5 you can start setting it up for modding.
+Once you have your class library project targeting .NET 4.7.2 you can start setting it up for modding.
 
 ### Importing the references
 
