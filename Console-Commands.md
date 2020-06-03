@@ -14,9 +14,9 @@ For a command, there are three things used. The variables, Execute, and GetAutoC
 
 ![img2](https://i.imgur.com/Dm3NRjN.png)
 
-![img3](https://i.imgur.com/cdidhpA.png)
+![img3](https://i.imgur.com/Q0xJc8w.png)
 
-![img4](https://i.imgur.com/CwBCygp.png)
+![img4](https://i.imgur.com/YZEcyNX.png)
 
 The sample code can be found here:
 
@@ -24,7 +24,7 @@ The sample code can be found here:
 using SRML.Console;
 using System.Collections.Generic;
 
-namespace MyFirstMod
+namespace MoreExperiments
 {
     class ExampleCommand : ConsoleCommand
     {
@@ -41,29 +41,22 @@ namespace MyFirstMod
         // The code that the command runs. Requires you to return a bool.
         public override bool Execute(string[] args)
         {
-            bool result = false;
             // Checks if the code has enough arguments.
-            bool flag = args != null || args.Length == 1;
-            if (flag)
-            {
-                SRML.Console.Console.Log("Hello World!", true);
-                result = true;
+            if (args == null || args.Length > 1)
+            {Console.LogError("Incorrect amount of arguments!", true);
+                return false;
             }
-            else
-            {
-                SRML.Console.Console.LogError("Incorrect amount of arguments!", true);
-                result = false;
-            }
-            return result;
+
+            SRML.Console.Console.Log("Hello World!", true);
+            return true;
         }
 
         // A list that the autocomplete references from. You must return a List<string>.
         public override List<string> GetAutoComplete(int argIndex, string argText)
         {
             // Checks which argument you're on.
-            bool flag = argIndex == 0;
             List<string> result;
-            if (flag)
+            if (argIndex == 0)
             {
                 result = new List<string>();
                 result.Add("hello");
