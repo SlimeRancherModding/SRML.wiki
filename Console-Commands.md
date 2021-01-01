@@ -24,7 +24,7 @@ The sample code can be found here:
 using SRML.Console;
 using System.Collections.Generic;
 
-namespace MoreExperiments
+namespace MyFirstMod
 {
     class ExampleCommand : ConsoleCommand
     {
@@ -47,7 +47,7 @@ namespace MoreExperiments
                 return false;
             }
 
-            SRML.Console.Console.Log("Hello World!", true);
+            Console.Log("Hello World!", true);
             return true;
         }
 
